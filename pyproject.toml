@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=68,<81"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agent-session-audit"
+version = "1.0.0"
+description = "Audit local AI agent sessions for tool calls, prompt volume, context usage and prompt bloat"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "agent-session-audit contributors" }]
+keywords = ["ai-agents", "audit", "session", "jsonl", "context-window"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: OS Independent",
+]
+dependencies = ["click>=8.1,<9"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8,<10"]
+
+[project.scripts]
+agent-session-audit = "agent_session_audit.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["agent_session_audit*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
